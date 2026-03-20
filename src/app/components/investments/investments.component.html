@@ -1,0 +1,23 @@
+<div class="card shadow-md bg-white rounded-xl p-6">
+    <div class="flex items-center justify-between mb-8">
+        <h2 class="text-xl font-bold text-gray-800">Meus Investimentos</h2>
+        <button class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold">Novo Aporte</button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        @for (inv of investments(); track inv.name) {
+            <div class="p-4 border border-gray-100 rounded-xl hover:border-primary/20 transition-all bg-gray-50/30">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">{{ inv.type }}</p>
+                        <h3 class="text-sm font-bold text-gray-800 mt-1">{{ inv.name }}</h3>
+                    </div>
+                    <span class="text-xs font-black" [class]="inv.color">
+                        {{ inv.yield > 0 ? '+' : '' }}{{ inv.yield }}%
+                    </span>
+                </div>
+                <p class="text-lg font-black text-gray-900 mt-3">R$ {{ inv.value | number:'1.2-2' }}</p>
+            </div>
+        }
+    </div>
+</div>

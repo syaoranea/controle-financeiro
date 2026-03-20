@@ -1,0 +1,57 @@
+<div class="card shadow-md bg-white rounded-xl overflow-hidden">
+    <div class="p-6 border-b border-gray-100 flex items-center justify-between">
+        <h2 class="text-xl font-bold text-gray-800">Histórico de Transações</h2>
+        <span class="text-xs font-medium text-gray-400">{{ transactions().length }} registros</span>
+    </div>
+
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead class="bg-gray-50 text-gray-500 uppercase text-[10px] font-bold tracking-wider">
+                <tr>
+                    <th class="px-6 py-4">Data</th>
+                    <th class="px-6 py-4">Descrição</th>
+                    <th class="px-6 py-4">Categoria</th>
+                    <th class="px-6 py-4 text-right">Valor</th>
+                    <th class="px-6 py-4 w-10"></th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+                @for (tx of transactions(); track tx.sk) {
+                    <tr class="hover:bg-gray-50/80 transition-colors group">
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                            {{ tx.date | date:'dd/MM/yyyy HH:mm' }}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="text-sm font-bold text-gray-900">{{ tx.description }}</span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-xs">
+                                    {{ getCategoryIcon(tx.category) }}
+                                </span>
+                                <span class="text-sm text-gray-600">{{ getCategoryLabel(tx.category) }}</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-right">
+                            <span class="text-sm font-black" [class.text-rose-600]="tx.transactionType === 'expense'" [class.text-emerald-600]="tx.transactionType === 'income'">
+                                {{ tx.transactionType === 'expense' ? '-' : '+' }} R$ {{ tx.amount | number:'1.2-2' }}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 text-right">
+                            <button (click)="deleteTransaction(tx.sk!)" class="text-gray-300 hover:text-rose-500 transition-all opacity-0 group-hover:opacity-100">
+                                🗑️
+                            </button>
+                        </td>
+                    </tr>
+                }
+                @if (transactions().length === 0) {
+                    <tr>
+                        <td colspan="5" class="px-6 py-20 text-center text-gray-400">
+                            Nenhuma transação encontrada.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

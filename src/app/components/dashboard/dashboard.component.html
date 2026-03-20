@@ -1,0 +1,37 @@
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+    <div class="p-6 bg-white rounded-2xl shadow-sm border border-gray-100 flex items-center gap-4">
+        <div class="w-12 h-12 rounded-full bg-emerald-50 text-emerald-500 flex items-center justify-center text-xl">📈</div>
+        <div>
+            <p class="text-sm text-gray-500 font-medium">Receitas</p>
+            <p class="text-2xl font-black text-emerald-600">R$ {{ totalIncomes() | number:'1.2-2' }}</p>
+        </div>
+    </div>
+    
+    <div class="p-6 bg-white rounded-2xl shadow-sm border border-gray-100 flex items-center gap-4">
+        <div class="w-12 h-12 rounded-full bg-rose-50 text-rose-500 flex items-center justify-center text-xl">📉</div>
+        <div>
+            <p class="text-sm text-gray-500 font-medium">Despesas</p>
+            <p class="text-2xl font-black text-rose-600">R$ {{ totalExpenses() | number:'1.2-2' }}</p>
+        </div>
+    </div>
+    
+    <div class="p-6 bg-white rounded-2xl shadow-sm border border-gray-100 flex items-center gap-4">
+        <div class="w-12 h-12 rounded-full bg-indigo-50 text-indigo-500 flex items-center justify-center text-xl">⚖️</div>
+        <div>
+            <p class="text-sm text-gray-500 font-medium">Saldo</p>
+            <p class="text-2xl font-black text-indigo-600" [class.text-rose-600]="balance() < 0">
+                R$ {{ balance() | number:'1.2-2' }}
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="space-y-6">
+    <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-gray-800">Visão Geral</h3>
+    </div>
+    
+    <div class="bg-gray-50 rounded-2xl p-8 border border-dashed border-gray-200 text-center">
+        <p class="text-gray-400">Gráficos e estatísticas detalhadas estarão disponíveis em breve.</p>
+    </div>
+</div>
